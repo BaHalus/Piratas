@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v75</title>
+<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v76</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
@@ -109,6 +109,29 @@ input[type=text],textarea,select{width:100%;padding:10px;border:2px solid var(--
 .of .ticks i.m{border-color:#b00;border-width:1.8pt}
 .of .ticks .row{display:block;white-space:nowrap;line-height:1.7;font-size:9pt}
 .of .wide{grid-column:1/-1}
+
+/* ===== ficha A4 do zero ===== */
+.folha{width:200mm;height:287mm;overflow:hidden;background:#fff;color:#000;font-family:Georgia,serif;padding:5mm;box-sizing:border-box;display:flex;flex-direction:column}
+.folha.parch{background:#f3e3c0}
+.folha h1{font-size:24pt;margin:0;border-bottom:3pt double #000}
+.folha .sub{font-style:italic;font-size:10pt;margin:1mm 0}
+.folha .desc{font-size:9.5pt;font-style:italic;margin:0 0 3mm}
+.folha .corpo{display:grid;grid-template-columns:1fr 52mm;gap:5mm;flex:1}
+.folha .col{display:flex;flex-direction:column;gap:3mm}
+.folha .box{border:1.2pt solid #000;padding:2mm 3mm}
+.folha .box h3{margin:0 0 1.5mm;font-size:11pt;text-transform:uppercase;border-bottom:.8pt solid #000}
+.folha table{width:100%;border-collapse:collapse;font-size:10.5pt}
+.folha td{padding:.9mm 0;border-bottom:.5pt dotted #999}
+.folha td.r{text-align:right;font-weight:700;width:14mm}
+.folha ul{margin:0;padding:0;list-style:none;font-size:10pt;line-height:1.45}
+.folha .foto{width:52mm;height:150mm;object-fit:cover;object-position:top;border:1.2pt solid #000}
+.folha .ticks i{display:inline-block;width:3.4mm;height:3.4mm;border:1pt solid #000;border-radius:50%;margin-right:.8mm;vertical-align:-.8mm}
+.folha .ticks i.m{border-color:#b00;border-width:1.8pt}
+.folha .ticks .row{display:block;white-space:nowrap;line-height:1.8;font-size:9.5pt}
+.folha .regras{border-top:2pt solid #000;margin-top:3mm;padding-top:2mm;font-size:9pt;line-height:1.35}
+.folha .regras h3{margin:0 0 1mm;font-size:12pt}
+.folha .regras .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 5mm}
+.folha .regras b{display:block;margin-top:1.5mm}
 @media print{
  @page{size:A4 portrait;margin:10mm}
  html,body{background:#fff !important;margin:0 !important;padding:0 !important;height:auto !important;min-height:0 !important;overflow:visible !important}
@@ -321,7 +344,7 @@ ul.qui li::before{content:'✦ ';color:#d9a400;font-size:10px}
 </style></head>
 <body>
 <div class="top">
- <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v75</small></div>
+ <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v76</small></div>
  <button class="btn ghost sm" id="btnSaveTop" title="Salvar ficha" style="color:#ecdcae;border-color:#6b5230">💾</button><button class="btn ghost sm" id="btnDark" style="color:#ecdcae;border-color:#6b5230">🌙</button><nav><button data-v="home" class="on">Início</button><button data-v="pre">Prontos</button><button data-v="build">Criar</button><button data-v="sheet">Ficha</button><button data-v="mine">Meus piratas</button><button data-v="mj" id="navMJ" style="display:none">MJ</button></nav>
 </div>
 <main>
@@ -1123,6 +1146,55 @@ function officialHTML(c,parch){
   <div class="box"><h3>Equipamento</h3><ul>${equipHalf(c)}</ul></div>
  </div></div>`;
 }
+
+function folhaHTML(c,parch){
+ const pan=c.panico!=null?c.panico:c.will+(c.adv.some(a=>a.startsWith('Reflexos'))?2:0);
+ const vb=String(c.vb!=null?c.vb:(c.dx+c.ht)/4).replace('.',',');
+ const dots=(from,to,mark)=>{let h='';for(let v=from;v>=to;v--){h+='<i'+(v===mark?' class="m"':'')+'></i>';if((from-v+1)%5===0)h+='<span style="display:inline-block;width:2mm"></span>'}return h};
+ const mPV=Math.floor((c.hp-1)/3),mPF=Math.floor((c.fp-1)/3);
+ let pv='';const labs=['PV a 1','0 a −PV','−PV a −2PV','−2PV a −3PV','−3PV a −4PV','−4PV a −5PV'];
+ for(let r=0;r<6;r++){const top=c.hp-r*c.hp;pv+='<span class="row">'+labs[r]+' '+dots(top,top-c.hp+1,r===0?mPV:-999)+'</span>'}
+ const pf='<span class="row">PF a 1 '+dots(c.fp,1,mPF)+'</span><span class="row">0 a −PF '+dots(0,-c.fp+1,-999)+'</span>';
+ const row=(l,v)=>`<tr><td>${l}</td><td class="r">${v}</td></tr>`;
+ const rules=rulesText(c);
+ return `<div class="folha${parch?' parch':''}">
+ <h1>${esc(c.name)}${c.nick?' <span style="font-size:15pt;font-style:italic">'+esc(c.nick)+'</span>':''}</h1>
+ <div class="sub">${esc(c.tag||'')} · Piratas, Lasers &amp; Dinossauros · GURPS 4ª edição${c.pts?' · '+c.pts+' pontos':''}</div>
+ <p class="desc">${esc(c.desc||'')}</p>
+ <div class="corpo">
+  <div class="col">
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm">
+    <div class="box"><h3>Atributos</h3><table>
+     ${row('ST — Força',c.st)}${row('DX — Destreza',c.dx)}${row('IQ — Inteligência',c.iq)}${row('HT — Vitalidade',c.ht)}
+     ${row('PV',c.hp)}${row('PF',c.fp)}${row('Percepção',c.per)}${row('Vontade',c.will)}${row('Pânico',pan)}
+     ${row('Velocidade Básica',vb)}${row('Deslocamento',c.move)}${row('Esquiva',c.dodge)}${row('Aparar',c.parry)}${row('RD',c.rd)}
+     ${row('Dano GdP',thr(c.st))}${row('Dano GeB',swg(c.st))}</table></div>
+    <div class="box"><h3>Vantagens</h3><ul>${c.adv.map(x=>`<li>• ${esc(x)}</li>`).join('')||'<li>—</li>'}</ul>
+     <h3 style="margin-top:3mm">Desvantagens</h3><ul>${c.dis.concat(c.quirks||[]).map(x=>`<li>• ${esc(x)}</li>`).join('')||'<li>—</li>'}</ul></div>
+   </div>
+   <div class="box"><h3>Perícias</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 6mm">
+    ${[0,1].map(i=>'<ul>'+c.sk.filter((_,j)=>j%2===i).map(s=>`<li>• ${esc(s[0])} <b>${s[1]}</b></li>`).join('')+'</ul>').join('')}</div></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm">
+    <div class="box"><h3>PV ${c.hp}</h3><div class="ticks">${pv}</div></div>
+    <div class="box"><h3>PF ${c.fp}</h3><div class="ticks">${pf}</div>
+     <p style="font-size:8.5pt;margin:2mm 0 0">Bolinha vermelha: abaixo de ⅓, Deslocamento e Esquiva caem pela metade.</p>
+     <h3 style="margin-top:3mm">Equipamento</h3><ul>${equipHalf(c)}</ul></div>
+   </div>
+  </div>
+  <div class="col">
+   ${c.foto?`<img class="foto" src="${c.foto}" alt="">`:''}
+   <div class="box"><h3>Ataques</h3><ul>${attacks(c).map(a=>`<li>• ${esc(a[0])} — ${a[1]} · NH ${a[2]} · ${esc(String(a[3]).split(' · recarga')[0])}</li>`).join('')}</ul></div>
+  </div>
+ </div>
+ <div class="regras"><h3>Regras rápidas — role 3d6 ≤ NH</h3><div class="cols">${rules}</div></div>
+ </div>`;
+}
+function rulesText(c){
+ const li=a=>a.map(x=>x).join('<br>');
+ return '<div>'+li(['<b>Manobras (1/turno)</b>','Ataque — 1 golpe/tiro, defesas normais.','Ataque Total — +2 golpes, ou +4 p/ acertar, ou +2 dano; <b>sem defesa</b>.','Defesa Total — +2 numa defesa, ou 2 defesas contra 1 ataque.','Mirar — 1 turno parado: soma a Precisão ao tiro.','Mover e Atacar — move tudo, −4 p/ acertar (máx. 9).','Finta — disputa de perícia; margem vira redutor na defesa dele.','Recuar ao defender: +3 Esquiva, +1 Aparar/Bloqueio.','<b>Onde acertou</b>','Torso 0 · Virilha −3 · Braço/Perna −2','Mão/Pé −4 · Cabeça −5 · Olho −9','Membro: dano > PV/2 inutiliza; > PV amputa.','Cabeça: dano ×4 (perf./imp.), ×2 (corte/cont.).'])+'</div>'
+ +'<div>'+li(['<b>Dano que entra</b>','Depois da RD: corte ×1,5 · perfuração ×2 no torso (pi+ ×1,5, pi++ ×2).','Ferimento > PV/2 num golpe: HT ou cai (nocaute).','Abaixo de ⅓ PV: Deslocamento e Esquiva caem pela metade.','PV ≤ 0: HT/turno p/ ficar consciente, −1 cumulativo por limite de −PV; −PV a −4PV: HT ou morre; −5PV: morte automática; −10PV: corpo destruído.','<b>Testes e susto</b>','Crítico: 3–4 sempre; 5 se NH 15+; 6 se NH 16+.','Falha crítica: 18 sempre; 17 se NH ≤ 15.','Pânico: role Vontade; falhou = atordoado; falha crítica = foge/larga tudo.','Autocontrole (desvantagens): role o número; falhou = cede ao defeito.','<b>Sem a perícia</b>','Default: atributo −4 (Fácil), −5 (Média), −6 (Difícil).','Perícia parecida pode dar default melhor: pergunte ao MJ.'])+'</div>'
+ +'<div>'+li(['<b>Fadiga</b>','Abaixo de ⅓ PF: Deslocamento e Esquiva caem pela metade.','PF ≤ 0: HT p/ não desmaiar; esforço extra custa 1 PF.','<b>Armas de fogo de pederneira</b>','<b>Pistola</b> 2d pi · Prec 1 · recarga 1 min. <b>Mosquete</b> 4d pi++ · Prec 2 · recarga 20s · ST 12.','Mirar 1 turno soma a Precisão. Atirar sem mirar: só a perícia. Fumaça entrega a posição!','<b>Distância (redutor)</b>','3 m: −1 · 5 m: −2 · 7 m: −3 · 10 m: −4 · 15 m: −5 · 20 m: −6 · 30 m: −7 · 50 m: −8'])+'</div>';
+}
 function equipHalf(c){
  const gear=(c.gear||['sabre','faca','pist','rum']).map(id=>GEAR.find(g=>g.id===id)).filter(Boolean);
  let h=gear.map(g=>`<li><b>${esc(g.n)}</b>${g.w?' <small>'+String(g.w).replace('.',',')+' kg</small>':''}</li>`).join('');
@@ -1203,11 +1275,7 @@ $('#btnPrintSel').onclick=()=>{
 $('#btnPrint').onclick=()=>{
  if(!CUR){alert('Abra uma ficha primeiro.');return}
  const parch=!$('#pf').checked;
- if($('#printFmt').value==='official'||$('#printFmt').value==='officialonly'){const pr=$('#printRoot');
-  pr.innerHTML='<div id="onepage">'+officialHTML(CUR,parch)+($('#printFmt').value==='official'?rulesHalfHTML(parch,CUR):'')+'</div>';
-  const op=pr.firstElementChild,m=document.createElement('div');m.className='pm2';m.style.width='200mm';m.innerHTML=op.innerHTML;document.body.appendChild(m);
-  const hh=m.scrollHeight,avail=(297-10)*96/25.4;op.style.transform='scale('+Math.min(1.35,avail/hh).toFixed(3)+')';op.style.transformOrigin='top left';op.style.width=(100/Math.min(1.35,avail/hh)).toFixed(1)+'%';m.remove();
-  setTimeout(()=>print(),60);return}
+ if($('#printFmt').value==='official'||$('#printFmt').value==='officialonly'){const pr=$('#printRoot');pr.innerHTML=folhaHTML(CUR,parch);setTimeout(()=>print(),60);return}
  if($('#printFmt').value==='fulldetail'){const pr=$('#printRoot');
   const eq=(CUR.gear||[]).map(id=>GEAR.find(g=>g.id===id)).filter(Boolean).map(g=>'<li><b>'+esc(g.n)+'</b> — '+g.w+' kg'+(g.t?' · '+esc(g.t):'')+'</li>').join('');
   pr.innerHTML=halfHTML(CUR,parch)+'<div class="cutline"></div>'+rulesHalfHTML(parch,CUR)+'<div class="half'+(parch?' parch':'')+'"><div class="tt">Equipamento detalhado</div><ul>'+eq+'</ul></div>';
