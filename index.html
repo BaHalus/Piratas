@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v71</title>
+<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v72</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
@@ -104,7 +104,7 @@ input[type=text],textarea,select{width:100%;padding:10px;border:2px solid var(--
 .of td{padding:.8mm 0;border-bottom:.5pt dotted #999}
 .of td.r{text-align:right;font-weight:700;width:14mm}
 .of ul{margin:0;padding:0;list-style:none;font-size:9.5pt;line-height:1.4}
-.of .foto{width:100%;height:48mm;object-fit:cover;object-position:top;border:1.2pt solid #000}
+.of .foto{width:100%;height:auto;max-height:58mm;object-fit:contain;border:1.2pt solid #000}
 .of .ticks i{display:inline-block;width:3.2mm;height:3.2mm;border:1pt solid #000;border-radius:50%;margin-right:.7mm;vertical-align:-.7mm}
 .of .ticks i.m{border-color:#b00;border-width:1.8pt}
 .of .ticks .row{display:block;white-space:nowrap;line-height:1.7;font-size:9pt}
@@ -164,7 +164,7 @@ input[type=text],textarea,select{width:100%;padding:10px;border:2px solid var(--
 .pm .circ i{display:inline-block;width:3.2mm;height:3.2mm;border:1pt solid #000;border-radius:50%}
 
 /* ===== meia página (prop) ===== */
-.half{font-family:Georgia,'Times New Roman',serif;color:#3c2319;background:#fff;padding:3mm 4mm;height:136mm;overflow:hidden;position:relative;display:flex;gap:4mm}
+.half{font-family:Georgia,'Times New Roman',serif;color:#3c2319;background:#fff;padding:3mm 4mm;height:auto;position:relative;display:flex;gap:4mm}
 .half.parch{background:#f3e3c0}
 .half .foto{width:28mm;height:128mm;object-fit:cover;object-position:top center;flex:none}
 .half .main{flex:1;min-width:0}
@@ -321,7 +321,7 @@ ul.qui li::before{content:'✦ ';color:#d9a400;font-size:10px}
 </style></head>
 <body>
 <div class="top">
- <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v71</small></div>
+ <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v72</small></div>
  <button class="btn ghost sm" id="btnSaveTop" title="Salvar ficha" style="color:#ecdcae;border-color:#6b5230">💾</button><button class="btn ghost sm" id="btnDark" style="color:#ecdcae;border-color:#6b5230">🌙</button><nav><button data-v="home" class="on">Início</button><button data-v="pre">Prontos</button><button data-v="build">Criar</button><button data-v="sheet">Ficha</button><button data-v="mine">Meus piratas</button><button data-v="mj" id="navMJ" style="display:none">MJ</button></nav>
 </div>
 <main>
