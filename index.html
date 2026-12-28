@@ -646,7 +646,7 @@ const pid=c.pid||c.id||'custom';
  <p class="desc">${esc(c.desc||'')}</p>
  <p class="how">${c.pts!=null?'Pontos gastos: <b>'+c.pts+'</b> · Desvantagens: <b>'+c.dtot+'</b>':'Pontos gastos: <b>'+preCalc(c).pts+'</b> · Desvantagens: <b>'+preCalc(c).dtot+'</b> <details style="display:inline"><summary style="display:inline;cursor:pointer">conta</summary><br><small>'+preCalc(c).parts+'</small></details>'}</p>
  <div class="attrs">${A('st','ST',c.st)}${A('dx','DX',c.dx)}${A('iq','IQ',c.iq)}${A('ht','HT',c.ht)}</div>
- <div class="sec">${S('Pts de Vida',c.hp)}${S('Percepção',c.per,1)}${S('Vontade',c.will,1)}${S('Fadiga',c.fp)}</div>
+ <div class="sec">${S('Velocidade',String(c.vb!=null?c.vb:(c.dx+c.ht)/4).replace('.',','))}${S('Percepção',c.per)}${S('Vontade',c.will)}${S('Pânico',c.will)}</div>
  <div class="trk noprint-on-paper">
   <div class="t box"><span class="how">PONTOS DE VIDA</span><br><button data-trk="hp" data-d="-1">−</button> <b id="hpv" style="${hp<=Math.floor((c.hp-1)/3)?'color:#b00':''}">${hp}</b><small>/${c.hp}</small> <button data-trk="hp" data-d="1">+</button></div>
   <div class="t box"><span class="how">FADIGA</span><br><button data-trk="fp" data-d="-1">−</button> <b id="fpv" style="${fp<=Math.floor((c.fp-1)/3)?'color:#b00':''}">${fp}</b><small>/${c.fp}</small> <button data-trk="fp" data-d="1">+</button></div>
