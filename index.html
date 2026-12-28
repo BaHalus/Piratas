@@ -365,7 +365,7 @@ ul.qui li::before{content:'✦ ';color:#d9a400;font-size:10px}
 <p class="hint">Ficam salvos neste aparelho (navegador). Marque vários para imprimir 2 fichas de meia página por folha A4, como nos props originais.</p>
 <div class="actions"><button class="btn" id="btnPrintSel">🖨️ Imprimir selecionados (meia página)</button>
 <button class="btn alt" id="btnNewChar">＋ Novo pirata</button>
-<button class="btn ghost" id="btnBackup">⬇️ Baixar backup (todos)</button>
+<p class="hint">📚 <a href="https://github.com/BaHalus/Piratas/blob/main/aventura.pdf" target="_blank">Aventura</a> · <a href="https://github.com/BaHalus/Piratas/blob/main/props.pdf" target="_blank">Props</a> · <a href="https://github.com/BaHalus/Piratas/blob/main/gurps-lite.pdf" target="_blank">GURPS Lite</a></p><button class="btn ghost" id="btnBackup">⬇️ Baixar backup (todos)</button>
 <label class="btn ghost" style="display:inline-block">⬆️ Importar backup<input type="file" id="impFile" accept=".json,application/json" style="display:none"></label>
 <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="pf2" class="chk" style="width:20px;height:20px" checked> Printer friendly (branco, sem pergaminho)</label><label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="chkRules" class="chk" style="width:20px;height:20px" checked> Regras rápidas para cada personagem</label></div>
 <div id="rosterList"></div><div id="halfPreview"></div></div></section>
@@ -1032,7 +1032,7 @@ function halfHTML(c,parch){
  <div class="cols3">
   <div>
    <div class="circs">${circ('ST',c.st)}${circ('DX',c.dx)}${circ('IQ',c.iq)}${circ('HT',c.ht)}</div>
-   <div class="circs sm" style="margin-top:2mm">${circ('Pts de Vida',c.hp)}${circ('Percepção',c.per)}${circ('Vontade',c.will)}${circ('Fadiga',c.fp)}</div>
+   <div class="circs sm" style="margin-top:2mm">${circ('Velocidade',String(c.vb!=null?c.vb:(c.dx+c.ht)/4).replace('.',','))}${circ('Percepção',c.per)}${circ('Vontade',c.will)}${circ('Pânico',c.will)}</div>
    <table>
     <tr><td><b>Dano</b> GdP</td><td class="r">${thr(c.st)}</td><td><b>Defesas</b> RD</td><td class="r">${c.rd}</td></tr>
     <tr><td>BAL</td><td class="r">${swg(c.st)}</td><td>Esquiva</td><td class="r">${c.dodge}</td></tr>
@@ -1118,8 +1118,8 @@ function printHalves(chars,parch,withRules){
  });
  setTimeout(()=>print(),60);
 }
-$('#btnBackup').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(roster(),null,1)],{type:'application/json'}));a.download='meus-piratas.json';a.click()};
-$('#impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{let r=JSON.parse(t);if(!Array.isArray(r))throw 0;r=r.filter(e=>e&&e.id&&e.name&&((e.kind==='pre'&&PRE.some(x=>x.id===e.data))||(e.kind==='custom'&&e.data&&typeof e.data==='object')));if(!r.length)throw 0;r.forEach(e=>{if(e.kind!=='custom')return;const d=e.data;d.q=Array.isArray(d.q)?d.q.map(x=>String(x)).concat(['','','','','']).slice(0,5):['','','','',''];['adv','dis','sk'].forEach(k=>{if(!d[k]||typeof d[k]!=='object'||Array.isArray(d[k]))d[k]={}});if(!Array.isArray(d.eq))d.eq=[];['st','dx','iq','ht'].forEach(k=>{if(!isFinite(+d[k]))d[k]=10});if(!d._id)d._id=e.id});const atual=roster();if(atual.length&&!confirm('Importar substitui os '+atual.length+' pirata(s) salvos pelos '+r.length+' do backup. Continuar?'))return;setRoster(r);renderRoster();alert(r.length+' pirata(s) importados.')}catch(x){alert('Arquivo de backup inválido.')}})};
+$('#btnBackup').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({piratas:roster(),diario:localStorage.getItem('pld_diary')||''},null,1)],{type:'application/json'}));a.download='meus-piratas.json';a.click()};
+$('#impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{let r=JSON.parse(t);if(r&&!Array.isArray(r)){if(r.diario)try{localStorage.setItem('pld_diary',r.diario)}catch(e){}r=r.piratas}if(!Array.isArray(r))throw 0;r=r.filter(e=>e&&e.id&&e.name&&((e.kind==='pre'&&PRE.some(x=>x.id===e.data))||(e.kind==='custom'&&e.data&&typeof e.data==='object')));if(!r.length)throw 0;r.forEach(e=>{if(e.kind!=='custom')return;const d=e.data;d.q=Array.isArray(d.q)?d.q.map(x=>String(x)).concat(['','','','','']).slice(0,5):['','','','',''];['adv','dis','sk'].forEach(k=>{if(!d[k]||typeof d[k]!=='object'||Array.isArray(d[k]))d[k]={}});if(!Array.isArray(d.eq))d.eq=[];['st','dx','iq','ht'].forEach(k=>{if(!isFinite(+d[k]))d[k]=10});if(!d._id)d._id=e.id});const atual=roster();if(atual.length&&!confirm('Importar substitui os '+atual.length+' pirata(s) salvos pelos '+r.length+' do backup. Continuar?'))return;setRoster(r);renderRoster();alert(r.length+' pirata(s) importados.')}catch(x){alert('Arquivo de backup inválido.')}})};
 $('#btnPrintSel').onclick=()=>{
  const ids=$$('#rosterList [data-sel]:checked').map(x=>x.dataset.sel);
  const chars=roster().filter(e=>ids.includes(e.id)).map(charOf);
