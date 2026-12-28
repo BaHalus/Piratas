@@ -502,12 +502,12 @@ const AT={st:'ST',dx:'DX',iq:'IQ',ht:'HT',will:'Von',per:'Per'};
 const PRE=[
 {id:'sieg',name:'Siegfried GoodShot',tag:'Atirador & artilheiro',dif:'Simples',desc:'Masculino, 23 anos, cabelos castanhos, olhos verdes acinzentados, 1,78 m, 80 kg. Há cinco anos foi resgatado de um navio inglês pelo capitão e desde então serve ao Capitão Jack Boon.',
  pitch:['Melhor tiro da tripulação (pistola 15 e rifle 16)','Cuida dos canhões do navio','Pula, escala e luta bem'],
- st:12,dx:13,iq:12,ht:10,hp:12,per:12,will:12,fp:10,dodge:9,parry:11,move:5,rd:0,
+ st:12,dx:13,iq:12,ht:10,hp:12,per:12,will:12,fp:10,dodge:10,parry:11,move:4,vb:6,rd:0,
  adv:['Reflexos em Combate'],dis:['Excesso de Confiança','Impulsividade','Luxúria','Senso de Dever (Anne Boon)'],quirks:['Refere-se a si mesmo na terceira pessoa','Limpa a pistola toda noite'],
  sk:[['Acrobacia',13],['Arma de Fogo/NT4 (Pistola)',15],['Arma de Fogo/NT4 (Rifle)',16],['Armadilhas/NT4',12],['Armeiro (Canhões)',14],['Artilharia/NT4 (Canhões)',17],['Briga',15],['Contrabando',12],['Escalada',13],['Espadas Curtas',15],['Furtividade',14],['Intimidação',12],['Manha',12],['Marinhagem/NT4',13],['Natação',11],['Navegação/NT4 (Marítima)',13],['Saltar',14],['Sex Appeal',11],['Sobrevivência (Praia/Ilha)',12]]},
 {id:'jack',name:'Jack Boon',nick:'“White Beard”',tag:'Capitão & líder',dif:'Média',desc:'Masculino, 37 anos, cabelos grisalhos, olhos castanhos, barba branca, tapa-olho no olho esquerdo, 1,72 m, cerca de 70 kg. Depois de 7 anos como imediato de Caligo John Burst, assumiu o Adventure Galley após a morte do antigo capitão num ataque mal sucedido a uma embarcação francesa. Seus três amores: o mar, o Adventure Galley e Anne Boon, sua única filha.',
  pitch:['Liderança 14: seu bônus ajuda toda a tripulação','Navega e comanda o navio','Carismático e atraente'],
- st:11,dx:12,iq:12,ht:11,hp:11,per:12,will:12,fp:11,dodge:10,parry:10,move:6,rd:0,
+ st:11,dx:12,iq:12,ht:11,hp:11,per:12,will:12,fp:11,dodge:11,parry:10,move:5,vb:6,rd:0,
  adv:['Aparência (Atraente)','Carisma 2','Reflexos em Combate'],dis:['Código de Honra (Piratas)','Excesso de Confiança','Senso de Dever (sua tripulação)','Intolerância ao Álcool','Característica Marcante (Tapa-olho)'],quirks:[],
  sk:[['Acrobacia',11],['Arma Arremessada (Faca)',12],['Briga',13],['Faca',12],['Espadas Curtas',13],['Furtividade',12],['Lábia',13],['Liderança',14],['Marinhagem/NT4',13],['Navegação/NT4 (Marítima)',13],['Natação',11],['Observação',13],['Tática',12]],cap:true},
 {id:'rick',name:'Rick Monroe',nick:'“Sharp Blade”',tag:'Espadachim ambidestro',dif:'Simples',desc:'20 anos, cabelos pretos, olhos castanho-claros, pele morena, porte atlético, grande cicatriz no rosto, 1,70 m, 72 kg. Sobrinho do capitão, filho mais novo do irmão mais velho de Jack Boon. Cresceu ouvindo histórias sobre o tio e como ele “jogou o nome da família na lama”. Fugiu de casa para viver uma vida de aventuras.',
@@ -517,7 +517,7 @@ const PRE=[
  sk:[['Acrobacia',15],['Arma Arremessada (Faca)',15],['Arma de Fogo/NT4 (Pistola)',14],['Arrombamento/NT4',12],['Briga',15],['Escalada',15],['Espadas Curtas',17],['Faca',16],['Fuga',13],['Furtividade',16],['Manha',11],['Marinhagem/NT4',13],['Natação',13],['Punga',14],['Saltar',15],['Sobrevivência (Ilha/Praia)',11]]},
 {id:'joss',name:'Jossué Strongman',tag:'Brutamontes',dif:'Simples',desc:'30 anos, cabelos pretos, olhos castanho-escuros, pele negra. Ombros largos e estatura fora do normal (1,92 m e 120 kg). Ex-escravo, foi libertado há 9 anos pelo capitão Jack Boon, quando este abordou um navio português. Desde então navega no Adventure Galley.',
  pitch:['ST 16: o mais forte e o que mais machuca','Aguenta pancada (Hipoalgia)','Intimida inimigos só de aparecer'],
- st:16,dx:12,iq:10,ht:11,hp:16,per:10,will:10,fp:11,dodge:8,parry:9,move:5,rd:0,
+ st:16,dx:12,iq:10,ht:11,hp:16,per:10,will:10,fp:11,dodge:9,parry:9,move:4,vb:6,rd:0,
  adv:['Ambidestria','Hipoalgia (Alto Limiar da Dor)','Português (rudimentar)'],dis:['Aparência (Desagradável)','Código de Honra (Piratas)','Fobia (Altura): 12 ou menos','Impulsividade','Vício Menor (tabaco)'],quirks:['Sem pressa'],
  sk:[['Arma Arremessada (Faca)',14],['Arma de Fogo/NT4 (Pistola)',14],['Briga',17],['Escalada',14],['Espadas Curtas',14],['Faca',15],['Intimidação',14],['Marinhagem/NT4',13],['Natação',13],['Saltar',15],['Sobrevivência (Ilha/Praia)',13]]},
 {id:'anne',name:'Anne Boon',tag:'Diplomata & negociadora',dif:'Média',desc:'Feminina, 19 anos, cabelos ruivos, longos e ondulados, olhos verdes, pequenas sardas no rosto, 1,65 m, 50 kg. Praticamente criada no Adventure Galley. Sua mãe era a filha caçula do Governador Holandês de Curaçao e morreu de uma grave doença quando Anne tinha 4 anos.',
@@ -582,11 +582,11 @@ function preCalc(c){
  const _a=(c.st-10)*10+(c.dx-10)*20+(c.iq-10)*20+(c.ht-10)*10;let _adv=0,_sk=0;
  let total=(c.st-10)*10+(c.dx-10)*20+(c.iq-10)*20+(c.ht-10)*10
   +(c.hp-c.st)*2+(c.fp-c.ht)*3+(c.per-c.iq)*5+(c.will-c.iq)*5;
- const bs=(c.dx+c.ht)/4;
+ const bs=c.vb!=null?c.vb:(c.dx+c.ht)/4;total+=(bs-(c.dx+c.ht)/4)*20;
  const rc=c.adv.some(a=>a.startsWith('Reflexos'))?1:0;
  const esqamp=c.adv.some(a=>a.startsWith('Esquiva Ampliada'))?1:0;
  total+=Math.max(0,(c.dodge-3-rc-esqamp)-Math.floor(bs))*20; // Vel. Básica comprada, aprox. por degrau
- total+=Math.max(0,c.move-Math.floor(bs+((c.dodge-3-rc-esqamp)-Math.floor(bs))))*5;
+ total+=(c.move-Math.floor(bs))*5;
  const ADVX={'facilidade para línguas':10,'talento (curandeiro)':10,'talento (agente insinuante)':15,'talento (agente cativante)':15};
  c.adv.forEach(a=>{const low=a.toLowerCase();
   if(low.includes('(rudimentar)')){total+=2;return}
