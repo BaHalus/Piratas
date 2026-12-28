@@ -633,9 +633,9 @@ function attacks(c){
 }
 /* ======= RENDER DA FICHA ======= */
 function sheetHTML(c){
- const A=(k,l,v)=>`<div class="a box" data-roll="${v}" data-lbl="${l}"><span>${l}${HELP[l]?' <span class="help noprint" data-help="'+l+'">?</span>':''}</span><b>${v}</b></div>`;
+ const A=(k,l,v)=>`<div class="a box"><span>${l}</span><b>${v}</b></div>`;
  const S=(l,v,r)=>`<div class="a box" ${r?`data-roll="${v}" data-lbl="${l}"`:''}><span>${l}</span><b>${v}</b></div>`;
- const atk=attacks(c).map(a=>`<tr data-roll="${a[2]}" data-lbl="${esc(a[0])}" style="cursor:pointer"><td>${esc(a[0])}</td><td>${a[1]}</td><td class="r"><b>${a[2]}</b></td><td>${esc(a[3])}</td></tr>`).join('');
+ const atk=attacks(c).map(a=>`<tr><td>${esc(a[0])}</td><td>${a[1]}</td><td class="r"><b>${a[2]}</b></td><td>${esc(a[3])}</td></tr>`).join('');
  const gear=(c.gear||['sabre','faca','pist','rum']).map(id=>GEAR.find(g=>g.id===id)).filter(Boolean);
  const li=a=>a.length?a.map(x=>`<li>${esc(x)}</li>`).join(''):'<li><small>nenhuma</small></li>';
  const HELP={NH:'Número de Habilidade: role 3d6 e tire igual ou menos.',PV:'Pontos de Vida: dano que aguenta antes de cair.',PF:'Pontos de Fadiga: esforço, corrida, ficar acordado.',Esquiva:'Defesa: role 3d6 igual ou menos para sair do golpe.',Aparar:'Defesa com a arma: role 3d6 igual ou menos.',RD:'Resistência a Dano: subtrai do dano recebido.',ST:'Força.',DX:'Destreza.',IQ:'Inteligência.',HT:'Vitalidade.'};
@@ -665,14 +665,14 @@ const pid=c.pid||c.id||'custom';
    <div class="tt">Dano e Defesas</div>
    <table><tr><th>Dano</th><th></th><th>Defesas</th><th class="r"></th></tr>
    <tr><td>GdP (estocada)</td><td>${thr(c.st)}</td><td>Resist. a Dano</td><td class="r">${c.rd}</td></tr>
-   <tr><td>Bal (golpe)</td><td>${swg(c.st)}</td><td data-roll="${c.dodge}" data-lbl="Esquiva" style="cursor:pointer">Esquiva</td><td class="r"><b>${c.dodge}</b></td></tr>
-   <tr><td>Soco</td><td>${(attacks(c).find(a=>a[0].startsWith('Soco'))||[])[1]}</td><td data-roll="${c.parry}" data-lbl="Aparar" style="cursor:pointer">Aparar${c.parryN?` <small>(${c.parryN})</small>`:''}</td><td class="r"><b>${c.parry}</b></td></tr>
+   <tr><td>Bal (golpe)</td><td>${swg(c.st)}</td><td>Esquiva</td><td class="r"><b>${c.dodge}</b></td></tr>
+   <tr><td>Soco</td><td>${(attacks(c).find(a=>a[0].startsWith('Soco'))||[])[1]}</td><td>Aparar${c.parryN?` <small>(${c.parryN})</small>`:''}</td><td class="r"><b>${c.parry}</b></td></tr>
    <tr><td>Chute</td><td>${(attacks(c).find(a=>a[0]==='Chute')||[])[1]}</td><td>Deslocamento</td><td class="r"><b>${c.move}</b></td></tr></table>
    <div class="tt">Vantagens e Desvantagens</div><ul class="adv">${c.adv.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><ul class="dis" style="margin-top:6px">${c.dis.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><ul class="qui" style="margin-top:6px">${(c.quirks||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   </div>
   <div>
    <div class="tt">Perícias <span class="how">(role 3d6 ≤ valor)</span></div>
-   <ul class="sk">${c.sk.map(s=>`<li data-roll="${s[1]}" data-lbl="${esc(s[0])}"><span>${esc(s[0])}</span><b>${s[1]}</b></li>`).join('')}</ul>
+   <ul class="sk">${c.sk.map(s=>`<li><span>${esc(s[0])}</span><b>${s[1]}</b></li>`).join('')}</ul>
   </div>
  </div>
  <div class="tt">Sem treino (defaults) <span class="how">e carga</span></div>
@@ -702,7 +702,7 @@ function defaultsHTML(c){
  const base={st:c.st,dx:c.dx,iq:c.iq,ht:c.ht,will:c.will,per:c.per};
  const have=new Set(c.sk.map(x=>x[0]));
  return ['marinh','nata','ps','obs','furt','escal','sobr','briga','faca','salt'].map(id=>SK.find(x=>x.id===id)).filter(x=>x&&!have.has(x.n))
-  .map(x=>{const v=base[x.a]-({E:4,A:5,H:6}[x.d]);return `<li data-roll="${v}" data-lbl="${esc(x.n)} (default)"><span>${esc(x.n)} <small>default</small></span><b>${v}</b></li>`}).join('')||'<li><small>tudo treinado</small></li>';
+  .map(x=>{const v=base[x.a]-({E:4,A:5,H:6}[x.d]);return `<li><span>${esc(x.n)} <small>default</small></span><b>${v}</b></li>`}).join('')||'<li><small>tudo treinado</small></li>';
 }
 function load(pid,k,def){try{const v=localStorage.getItem('pld_'+pid+'_'+k);return v==null?def:+v}catch(e){return def}}
 function save(pid,k,v){try{localStorage.setItem('pld_'+pid+'_'+k,v)}catch(e){}}
