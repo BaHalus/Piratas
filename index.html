@@ -634,7 +634,7 @@ function attacks(c){
 /* ======= RENDER DA FICHA ======= */
 function sheetHTML(c){
  const A=(k,l,v)=>`<div class="a box"><span>${l}</span><b>${v}</b></div>`;
- const S=(l,v,r)=>`<div class="a box" ${r?`data-roll="${v}" data-lbl="${l}"`:''}><span>${l}</span><b>${v}</b></div>`;
+ const S=(l,v)=>`<div class="a box"><span>${l}</span><b>${v}</b></div>`;
  const atk=attacks(c).map(a=>`<tr><td>${esc(a[0])}</td><td>${a[1]}</td><td class="r"><b>${a[2]}</b></td><td>${esc(a[3])}</td></tr>`).join('');
  const gear=(c.gear||['sabre','faca','pist','rum']).map(id=>GEAR.find(g=>g.id===id)).filter(Boolean);
  const li=a=>a.length?a.map(x=>`<li>${esc(x)}</li>`).join(''):'<li><small>nenhuma</small></li>';
@@ -743,7 +743,6 @@ document.addEventListener('click',e=>{
   if(inj>0)msg+=' Choque: −'+Math.min(4,inj)+' em DX/IQ no próximo turno.';
   $('#modalTxt').textContent=msg;$('#modal').style.display='flex';return}
  const h=e.target.closest('[data-help]');if(h){alert(h.dataset.help+': '+HELP[h.dataset.help]);return}
- const r=e.target.closest('[data-roll]');if(r&&r.closest('#sheetHost')){roll(+r.dataset.roll,r.dataset.lbl);return}
  const cd=e.target.closest('[data-cond]');if(cd){const sh=cd.closest('.sheet');save(sh.dataset.pid,'cond_'+cd.dataset.cond,cd.checked?1:0);return}
  const am=e.target.closest('[data-ammo]');if(am){const sh=am.closest('.sheet'),el=$('#ammov');let v=Math.max(0,+el.textContent+ +am.dataset.ammo);el.textContent=v;save(sh.dataset.pid,'ammo',v);return}
  if(e.target.id==='btnReload'){let t=60;const el=$('#reloadT');el.textContent='recarregando… '+t+'s';clearInterval(window._rl);window._rl=setInterval(()=>{t--;if(t<=0){clearInterval(window._rl);el.textContent='✅ carregada!'}else el.textContent='recarregando… '+t+'s'},1000);return}
