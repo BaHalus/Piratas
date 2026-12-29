@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v91</title>
+<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v92</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
@@ -156,6 +156,15 @@ input[type=text],textarea,select{width:100%;padding:10px;border:2px solid var(--
 .fl .regras .cols{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
 .fl .regras b{display:block;margin:0 0 2mm;color:#6b1f1f;font-size:11pt;text-transform:uppercase}
 .fl .regras .cols>div>div{border:1pt solid #999;padding:3mm;margin-bottom:4mm}
+
+.regras2 h3{font-size:20pt;color:#6b1f1f;text-align:center;margin:0}
+.regras2 .rsub{text-align:center;font-style:italic;font-size:9.5pt;margin:1mm 0 4mm}
+.regras2 .rcols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.regras2 .rsec{border:1.2pt solid #6b1f1f;margin-bottom:4mm}
+.regras2 .rsec h4{margin:0;padding:1.5mm 3mm;background:#6b1f1f;color:#fff;font-size:11pt;text-transform:uppercase}
+.regras2 table{width:100%;border-collapse:collapse;font-size:9.5pt}
+.regras2 td{padding:1.2mm 3mm;border-bottom:.5pt dotted #999;vertical-align:top}
+.regras2 td:first-child{font-weight:700;width:38mm}
 @media print{
  @page{size:A4 portrait;margin:8mm}
  html,body{background:#fff !important;margin:0 !important;padding:0 !important;height:auto !important;min-height:0 !important;overflow:visible !important}
@@ -368,7 +377,7 @@ ul.qui li::before{content:'✦ ';color:#d9a400;font-size:10px}
 </style></head>
 <body>
 <div class="top">
- <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v91</small></div>
+ <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v92</small></div>
  <button class="btn ghost sm" id="btnSaveTop" title="Salvar ficha" style="color:#ecdcae;border-color:#6b5230">💾</button><button class="btn ghost sm" id="btnDark" style="color:#ecdcae;border-color:#6b5230">🌙</button><nav><button data-v="home" class="on">Início</button><button data-v="pre">Prontos</button><button data-v="build">Criar</button><button data-v="sheet">Ficha</button><button data-v="mine">Meus piratas</button><button data-v="mj" id="navMJ" style="display:none">MJ</button></nav>
 </div>
 <main>
@@ -1255,6 +1264,25 @@ function fluidaHTML(c,parch){
   <div class="box"><h3>Equipamento</h3><ul>${equipHalf(c)}</ul></div>
  </div>
  </div>`;
+}
+
+function regrasHTML(parch){
+ const sec=(t,rows)=>`<div class="rsec"><h4>${t}</h4><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>`;
+ return `<div class="fl${parch?' parch':''}"><div class="regras2">
+ <h3>Regras rápidas</h3><p class="rsub">Piratas, Lasers &amp; Dinossauros · GURPS 4ª edição · role 3d6 ≤ NH</p>
+ <div class="rcols">
+  <div>
+   ${sec('Manobras (1 turno)',[['Ataque','1 golpe/tiro, defesas normais'],['Ataque Total','+2 golpes, ou +4 p/ acertar, ou +2 dano; sem defesa'],['Defesa Total','+2 numa defesa, ou 2 defesas contra 1 ataque'],['Mirar','1 turno parado: soma a Precisão ao tiro'],['Mover e Atacar','move tudo, −4 p/ acertar (máx. 9)'],['Finta','disputa de perícia; margem vira redutor na defesa dele'],['Recuar','ao defender: +3 Esquiva, +1 Aparar/Bloqueio']])}
+   ${sec('Onde acertou',[['Torso','0'],['Virilha','−3'],['Braço/Perna','−2'],['Mão/Pé','−4'],['Cabeça','−5'],['Olho','−9'],['Membro','dano > PV/2 inutiliza; > PV amputa'],['Cabeça (dano)','×4 perf./imp., ×2 corte/cont.']])}
+  </div>
+  <div>
+   ${sec('Dano que entra',[['Depois da RD','corte ×1,5 · perfuração ×2 no torso (pi+ ×1,5, pi++ ×2)'],['Ferimento grave','> PV/2 num golpe: HT ou cai'],['Abaixo de ⅓ PV','Deslocamento e Esquiva pela metade'],['PV ≤ 0','HT/turno p/ ficar consciente, −1 por limite de −PV'],['−PV a −4PV','HT ou morre'],['−5PV','morte automática'],['−10PV','corpo destruído']])}
+   ${sec('Fadiga',[['Abaixo de ⅓ PF','Deslocamento e Esquiva pela metade'],['PF ≤ 0','HT p/ não desmaiar; esforço extra custa 1 PF']])}
+   ${sec('Testes e susto',[['Crítico','3–4 sempre; 5 se NH 15+; 6 se NH 16+'],['Falha crítica','18 sempre; 17 se NH ≤ 15'],['Verificação de Pânico','role Vontade; falhou = atordoado; falha crítica = foge/larga tudo'],['Autocontrole','role o número; falhou = cede ao defeito']])}
+   ${sec('Sem a perícia',[['Nível predefinido','atributo −4 (Fácil), −5 (Média), −6 (Difícil)'],['Perícia parecida','pode dar nível predefinido melhor: pergunte ao MJ']])}
+   ${sec('Pederneira e distância',[['Pistola','2d pi · Prec 1 · recarga 1 min'],['Mosquete','4d pi++ · Prec 2 · recarga 20s · ST 12'],['Mirar','1 turno soma a Precisão; sem mirar, só a perícia'],['Distância','3 m −1 · 5 m −2 · 7 m −3 · 10 m −4 · 15 m −5 · 20 m −6 · 30 m −7 · 50 m −8']])}
+  </div>
+ </div></div></div>`;
 }
 function equipHalf(c){
  const gear=(c.gear||['sabre','faca','pist','rum']).map(id=>GEAR.find(g=>g.id===id)).filter(Boolean);
