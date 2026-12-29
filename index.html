@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v86</title>
+<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v87</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
@@ -367,7 +367,7 @@ ul.qui li::before{content:'✦ ';color:#d9a400;font-size:10px}
 </style></head>
 <body>
 <div class="top">
- <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v86</small></div>
+ <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v87</small></div>
  <button class="btn ghost sm" id="btnSaveTop" title="Salvar ficha" style="color:#ecdcae;border-color:#6b5230">💾</button><button class="btn ghost sm" id="btnDark" style="color:#ecdcae;border-color:#6b5230">🌙</button><nav><button data-v="home" class="on">Início</button><button data-v="pre">Prontos</button><button data-v="build">Criar</button><button data-v="sheet">Ficha</button><button data-v="mine">Meus piratas</button><button data-v="mj" id="navMJ" style="display:none">MJ</button></nav>
 </div>
 <main>
@@ -1215,7 +1215,7 @@ function folhaHTML(c,parch){
 function rulesText(c){
  const li=a=>a.map(x=>x).join('<br>');
  return '<div>'+li(['<b>Manobras (1/turno)</b>','Ataque — 1 golpe/tiro, defesas normais.','Ataque Total — +2 golpes, ou +4 p/ acertar, ou +2 dano; <b>sem defesa</b>.','Defesa Total — +2 numa defesa, ou 2 defesas contra 1 ataque.','Mirar — 1 turno parado: soma a Precisão ao tiro.','Mover e Atacar — move tudo, −4 p/ acertar (máx. 9).','Finta — disputa de perícia; margem vira redutor na defesa dele.','Recuar ao defender: +3 Esquiva, +1 Aparar/Bloqueio.','<b>Onde acertou</b>','Torso 0 · Virilha −3 · Braço/Perna −2','Mão/Pé −4 · Cabeça −5 · Olho −9','Membro: dano > PV/2 inutiliza; > PV amputa.','Cabeça: dano ×4 (perf./imp.), ×2 (corte/cont.).'])+'</div>'
- +'<div>'+li(['<b>Dano que entra</b>','Depois da RD: corte ×1,5 · perfuração ×2 no torso (pi+ ×1,5, pi++ ×2).','Ferimento > PV/2 num golpe: HT ou cai (nocaute).','Abaixo de ⅓ PV: Deslocamento e Esquiva caem pela metade.','PV ≤ 0: HT/turno p/ ficar consciente, −1 cumulativo por limite de −PV; −PV a −4PV: HT ou morre; −5PV: morte automática; −10PV: corpo destruído.','<b>Testes e susto</b>','Crítico: 3–4 sempre; 5 se NH 15+; 6 se NH 16+.','Falha crítica: 18 sempre; 17 se NH ≤ 15.','Pânico: role Vontade; falhou = atordoado; falha crítica = foge/larga tudo.','Autocontrole (desvantagens): role o número; falhou = cede ao defeito.','<b>Sem a perícia</b>','Default: atributo −4 (Fácil), −5 (Média), −6 (Difícil).','Perícia parecida pode dar default melhor: pergunte ao MJ.'])+'</div>'
+ +'<div>'+li(['<b>Dano que entra</b>','Depois da RD: corte ×1,5 · perfuração ×2 no torso (pi+ ×1,5, pi++ ×2).','Ferimento > PV/2 num golpe: HT ou cai (nocaute).','Abaixo de ⅓ PV: Deslocamento e Esquiva caem pela metade.','PV ≤ 0: HT/turno p/ ficar consciente, −1 cumulativo por limite de −PV; −PV a −4PV: HT ou morre; −5PV: morte automática; −10PV: corpo destruído.','<b>Testes e susto</b>','Crítico: 3–4 sempre; 5 se NH 15+; 6 se NH 16+.','Falha crítica: 18 sempre; 17 se NH ≤ 15.','Pânico: role Vontade; falhou = atordoado; falha crítica = foge/larga tudo.','Autocontrole (desvantagens): role o número; falhou = cede ao defeito.','<b>Sem a perícia</b>','Nível predefinido: atributo −4 (Fácil), −5 (Média), −6 (Difícil).','Perícia parecida pode dar nível predefinido melhor: pergunte ao MJ.'])+'</div>'
  +'<div>'+li(['<b>Fadiga</b>','Abaixo de ⅓ PF: Deslocamento e Esquiva caem pela metade.','PF ≤ 0: HT p/ não desmaiar; esforço extra custa 1 PF.','<b>Armas de fogo de pederneira</b>','<b>Pistola</b> 2d pi · Prec 1 · recarga 1 min. <b>Mosquete</b> 4d pi++ · Prec 2 · recarga 20s · ST 12.','Mirar 1 turno soma a Precisão. Atirar sem mirar: só a perícia. Fumaça entrega a posição!','<b>Distância (redutor)</b>','3 m: −1 · 5 m: −2 · 7 m: −3 · 10 m: −4 · 15 m: −5 · 20 m: −6 · 30 m: −7 · 50 m: −8'])+'</div>';
 }
 
@@ -1292,7 +1292,7 @@ function rulesHalfHTML(parch,c){
    '<b>Autocontrole</b> (desvantagens): role o número; falhou = cede ao defeito.',
    '<div class="tt" style="margin-top:2mm">Sem a perícia</div>',
    'Default: <span class=nw>atributo −4</span> (Fácil), <span class=nw>−5</span> (Média), <span class=nw>−6</span> (Difícil).',
-   'Perícia parecida pode dar default melhor: pergunte ao MJ.',
+   'Perícia parecida pode dar nível predefinido melhor: pergunte ao MJ.',
    '<div class="tt" style="margin-top:2mm">Fadiga</div>',
    c?`<span class=nw><b>Abaixo de ⅓ PF (${Math.floor((c.fp-1)/3)}):</b></span> Deslocamento e Esquiva <span class=nw>caem pela metade</span> (${Math.ceil(c.move/2)} e ${Math.ceil(c.dodge/2)}, respectivamente).`:'<span class=nw><b>PF abaixo de 1/3:</b></span> Deslocamento e Esquiva <span class=nw>caem pela metade.</span>',
    '<span class=nw>PF ≤ 0:</span> HT p/ não desmaiar; esforço extra <span class=nw>custa 1 PF.</span>'])}</ul></div>
