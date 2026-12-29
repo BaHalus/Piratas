@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v93</title>
+<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v94</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
@@ -158,12 +158,12 @@ input[type=text],textarea,select{width:100%;padding:10px;border:2px solid var(--
 .fl .regras .cols>div>div{border:1pt solid #999;padding:3mm;margin-bottom:4mm}
 
 .regras2 h3{font-size:20pt;color:#6b1f1f;text-align:center;margin:0}
-.regras2 .rsub{text-align:center;font-style:italic;font-size:9.5pt;margin:1mm 0 4mm}
+.regras2 .rsub{text-align:center;font-style:italic;font-size:9.5pt;margin:1mm 0 2.5mm}
 .regras2 .rcols{display:block}
-.regras2 .rsec{border:1.2pt solid #6b1f1f;margin-bottom:4mm}
-.regras2 .rsec h4{margin:0;padding:1.5mm 3mm;background:#6b1f1f;color:#fff;font-size:11pt;text-transform:uppercase}
+.regras2 .rsec{border:1.2pt solid #6b1f1f;margin-bottom:2.2mm}
+.regras2 .rsec h4{margin:0;padding:1mm 3mm;background:#6b1f1f;color:#fff;font-size:11pt;text-transform:uppercase}
 .regras2 table{width:100%;border-collapse:collapse;font-size:9.5pt}
-.regras2 td{padding:1.2mm 3mm;border-bottom:.5pt dotted #999;vertical-align:top}
+.regras2 td{padding:.75mm 3mm;border-bottom:.5pt dotted #999;vertical-align:top}
 .regras2 td:first-child{font-weight:700;width:52mm}
 @media print{
  @page{size:A4 portrait;margin:8mm}
@@ -377,7 +377,7 @@ ul.qui li::before{content:'✦ ';color:#d9a400;font-size:10px}
 </style></head>
 <body>
 <div class="top">
- <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v93</small></div>
+ <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v94</small></div>
  <button class="btn ghost sm" id="btnSaveTop" title="Salvar ficha" style="color:#ecdcae;border-color:#6b5230">💾</button><button class="btn ghost sm" id="btnDark" style="color:#ecdcae;border-color:#6b5230">🌙</button><nav><button data-v="home" class="on">Início</button><button data-v="pre">Prontos</button><button data-v="build">Criar</button><button data-v="sheet">Ficha</button><button data-v="mine">Meus piratas</button><button data-v="mj" id="navMJ" style="display:none">MJ</button></nav>
 </div>
 <main>
@@ -1364,7 +1364,7 @@ $('#btnPrintSel').onclick=()=>{
 $('#btnPrint').onclick=()=>{
  if(!CUR){alert('Abra uma ficha primeiro.');return}
  const parch=!$('#pf').checked;
- if($('#printFmt').value==='official'||$('#printFmt').value==='rulesonly'){const pr=$('#printRoot');pr.innerHTML=$('#printFmt').value==='rulesonly'?'<div class="fl'+(parch?' parch':'')+'"><div class="regras"><h3>Regras rápidas — role 3d6 ≤ NH</h3><div class="cols">'+rulesText(CUR)+'</div></div></div>':fluidaHTML(CUR,parch);setTimeout(()=>print(),60);return}
+ if($('#printFmt').value==='official'||$('#printFmt').value==='rulesonly'){const pr=$('#printRoot');pr.innerHTML=$('#printFmt').value==='rulesonly'?regrasHTML(parch):fluidaHTML(CUR,parch);setTimeout(()=>print(),60);return}
  if($('#printFmt').value==='fulldetail'){const pr=$('#printRoot');
   const eq=(CUR.gear||[]).map(id=>GEAR.find(g=>g.id===id)).filter(Boolean).map(g=>'<li><b>'+esc(g.n)+'</b> — '+g.w+' kg'+(g.t?' · '+esc(g.t):'')+'</li>').join('');
   pr.innerHTML=halfHTML(CUR,parch)+'<div class="cutline"></div>'+rulesHalfHTML(parch,CUR)+'<div class="half'+(parch?' parch':'')+'"><div class="tt">Equipamento detalhado</div><ul>'+eq+'</ul></div>';
