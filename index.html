@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v96</title>
+<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v97</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
@@ -377,7 +377,7 @@ ul.qui li::before{content:'✦ ';color:#d9a400;font-size:10px}
 </style></head>
 <body>
 <div class="top">
- <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v96</small></div>
+ <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v97</small></div>
  <button class="btn ghost sm" id="btnSaveTop" title="Salvar ficha" style="color:#ecdcae;border-color:#6b5230">💾</button><button class="btn ghost sm" id="btnDark" style="color:#ecdcae;border-color:#6b5230">🌙</button><nav><button data-v="home" class="on">Início</button><button data-v="pre">Prontos</button><button data-v="build">Criar</button><button data-v="sheet">Ficha</button><button data-v="mine">Meus piratas</button><button data-v="mj" id="navMJ" style="display:none">MJ</button></nav>
 </div>
 <main>
@@ -422,11 +422,10 @@ ul.qui li::before{content:'✦ ';color:#d9a400;font-size:10px}
 <section id="sheet" class="view">
  <div class="card noprint" style="padding:10px">
   <div class="actions" style="margin:0">
-   <button class="btn ghost" id="btnCloseSheet">✕ Fechar ficha</button><button class="btn" id="btnPrint">🖨️ Imprimir / salvar PDF</button>
+   <button class="btn ghost" id="btnCloseSheet">✕ Fechar ficha</button><button class="btn" id="btnPrint">🖨️ Imprimir ficha</button><button class="btn alt" id="btnPrintRules">🖨️ Imprimir regras rápidas</button>
    <button class="btn alt" id="btnEdit" style="display:none">✒️ Editar</button>
    <button class="btn ghost" id="btnJson" style="display:none">💾 Baixar arquivo</button>
    <button class="btn alt" id="btnSave">💾 Salvar nos meus piratas</button>
-   <select id="printFmt" style="width:auto;padding:8px"><option value="official" selected>Ficha</option><option value="rulesonly">Só as regras rápidas</option></select>
    <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="pf" class="chk" style="width:20px;height:20px" checked> Printer friendly (branco, sem pergaminho)</label>
   </div>
   <div class="hint">Toque em atributos, defesas e perícias para rolar 3d6. Dica: no celular, “Imprimir” permite salvar em PDF.</div>
@@ -1361,11 +1360,12 @@ $('#btnPrintSel').onclick=()=>{
  $('#halfPreview').innerHTML='<h3>Prévia da folha (meia página)</h3>'+chars.flatMap(c=>[halfHTML(c,parch)]).join('<div class="cutline"></div>');
  printHalves(chars,parch,$('#chkRules').checked);
 };
+$('#btnPrintRules').onclick=()=>{const parch=!$('#pf').checked;const pr=$('#printRoot');pr.innerHTML=regrasHTML(parch);setTimeout(()=>print(),60)};
 $('#btnPrint').onclick=()=>{
  if(!CUR){alert('Abra uma ficha primeiro.');return}
  const parch=!$('#pf').checked;
- if($('#printFmt').value==='official'||$('#printFmt').value==='rulesonly'){const pr=$('#printRoot');pr.innerHTML=$('#printFmt').value==='rulesonly'?regrasHTML(parch):fluidaHTML(CUR,parch);setTimeout(()=>print(),60);return}
- if($('#printFmt').value==='fulldetail'){const pr=$('#printRoot');
+ {const pr=$('#printRoot');pr.innerHTML=fluidaHTML(CUR,parch);setTimeout(()=>print(),60);return}
+ if(false){const pr=$('#printRoot');
   const eq=(CUR.gear||[]).map(id=>GEAR.find(g=>g.id===id)).filter(Boolean).map(g=>'<li><b>'+esc(g.n)+'</b> — '+g.w+' kg'+(g.t?' · '+esc(g.t):'')+'</li>').join('');
   pr.innerHTML=halfHTML(CUR,parch)+'<div class="cutline"></div>'+rulesHalfHTML(parch,CUR)+'<div class="half'+(parch?' parch':'')+'"><div class="tt">Equipamento detalhado</div><ul>'+eq+'</ul></div>';
   setTimeout(()=>print(),60);return}
