@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v106</title>
+<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v107</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
@@ -377,7 +377,7 @@ ul.qui li::before{content:'✦ ';color:#d9a400;font-size:10px}
 </style></head>
 <body>
 <div class="top">
- <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v106</small></div>
+ <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v107</small></div>
  <button class="btn ghost sm" id="btnSaveTop" title="Salvar ficha" style="color:#ecdcae;border-color:#6b5230">💾</button><button class="btn ghost sm" id="btnDark" style="color:#ecdcae;border-color:#6b5230">🌙</button><nav><button data-v="home" class="on">Início</button><button data-v="pre">Prontos</button><button data-v="build">Criar</button><button data-v="sheet">Ficha</button><button data-v="mine">Meus piratas</button><button data-v="mj" id="navMJ" style="display:none">MJ</button></nav>
 </div>
 <main>
@@ -602,6 +602,7 @@ const PRE=[
  adv:['Facilidade para Línguas','Sorte','Talento (Curandeiro) 2','Alemão (lê e escreve, com sotaque)','Espanhol (lê e escreve, com sotaque)','Francês (lê e escreve, com sotaque)','Inglês (lê e escreve, nativo)'],dis:['Código de Honra (Piratas)','Honestidade','Pacifismo (Incapaz de Ferir Inocentes)','Senso de Dever (Jack Boon)'],quirks:[],
  sk:[['Arma de Fogo/NT4 (Pistola)',12],['Ciências Naturais (Biologia)',13],['Diagnose/NT4',16],['Escrita',13],['Espadas Curtas',12],['Faca',12],['Furtividade',11],['Marinhagem/NT4',15],['Medicina/NT4',17],['Natação',12],['Naturalista/NT4',15],['Navegação/NT4 (Marítima)',14],['Pesquisa/NT4',14],['Primeiros Socorros/NT4',18],['Sobrevivência (Ilhas/Praia)',14],['Trato Social',14]],doc:true}
 ];
+PRE.forEach(c=>{const pb=(c.adv.some(a=>a.startsWith('Reflexos'))?1:0)+(c.adv.some(a=>a.startsWith('Aparar Ampliado'))?1:0);let best=null,bn='';[['Espadas Curtas',0],['Faca',-1],['Briga',0],['Caratê',0]].forEach(([n,m])=>{const f=c.sk.find(x=>x[0]===n);if(f){const v=Math.floor(f[1]/2)+3+m+pb;if(best==null||v>best){best=v;bn=n}}});if(best!=null){c.parry=best;c.parryN=bn}});
 /* ======= CONSTRUÇÃO ======= */
 const ATTRC={st:10,dx:20,iq:20,ht:10};
 const SKP=[0,1,2,4,8,12,16,20,24,28,32,36,40];
@@ -689,17 +690,17 @@ function attacks(c){
  const brN=f('Briga'),kaN=f('Caratê');
  const bonus=Math.max(brN!=null&&brN-c.dx>=2?1:0,kaN!=null&&kaN-c.dx>=1?2:0);
  const br=Math.max(brN??0,kaN??0,c.dx), pun=thr(c.st,-1+bonus), kick=thr(c.st,bonus);
- const has=id=>c.gear?c.gear.includes(id):true;
+ const has=id=>c.gear?c.gear.includes(id):true;const pb=(c.adv.some(a=>a.startsWith('Reflexos'))?1:0)+(c.adv.some(a=>a.startsWith('Aparar Ampliado'))?1:0);
  const esp=f('Espadas Curtas'),fa=f('Faca'),pi=f('Arma de Fogo/NT4 (Pistola)'),ar=f('Arma Arremessada');
- if(esp!=null&&(has('sabre')||has('sabrecap')||!c.custom)){out.push(['Sabre Naval (corte)',swg(c.st),esp,'1 · Aparar '+(Math.floor(esp/2)+3)]);out.push(['Sabre Naval (perfuração)',thr(c.st),esp,'1'])}
- if(esp!=null&&c.cap)out.push(['Sabre do Capitão (corte)',swg(c.st,1),esp,'1']);
- if(fa!=null&&has('faca')){out.push(['Faca (corte)',swg(c.st,-2),fa,'C,1 · Aparar '+(Math.floor(fa/2)+2)]);out.push(['Faca (perfuração)',thr(c.st),fa,'C,1'])}
+ if(esp!=null&&(has('sabre')||has('sabrecap')||!c.custom)){out.push(['Sabre Naval (corte)',swg(c.st),esp,'1 · Aparar '+(Math.floor(esp/2)+3+pb)]);out.push(['Sabre Naval (perfuração)',thr(c.st),esp,'1'])}
+ if(esp!=null&&c.cap)out.push(['Sabre do Capitão (corte)',swg(c.st,1),esp,'1 · Aparar '+(Math.floor(esp/2)+3+pb)]);
+ if(fa!=null&&has('faca')){out.push(['Faca (corte)',swg(c.st,-2),fa,'C,1 · Aparar '+(Math.floor(fa/2)+2+pb)]);out.push(['Faca (perfuração)',thr(c.st),fa,'C,1'])}
  if(ar!=null&&has('faca'))out.push(['Faca arremessada',thr(c.st),ar,'Alc ST/2']);
  const ri=f('Arma de Fogo/NT4 (Rifle)');const olho=c.dis.some(d=>d.startsWith('Olho de vidro'))?-1:0;if(ri!=null&&has('mosq'))out.push(['Mosquete de pederneira','4d pi++',ri+olho,'Prec 2 · recarga 20s · ST 12']);
  if(pi!=null&&has('pist'))out.push(['Pistola de pederneira','2d pi',pi+olho,'Prec 1 · recarga 1 min']);
  if(c.dis.some(d=>d.startsWith('Mão de gancho')))out.push(['Gancho (corte)',swg(c.st,-1),br,'C']);
  const bn=bonus?(kaN!=null&&kaN-c.dx>=1?' (+2 Caratê)':' (+1 Briga)'):'';
- out.push(['Soco'+bn,pun,br,'C · Aparar '+(Math.floor(br/2)+3)]);out.push(['Chute'+bn,kick,br-2,'C,1']);
+ out.push(['Soco'+bn,pun,br,'C · Aparar '+(Math.floor(br/2)+3+pb)]);out.push(['Chute'+bn,kick,br-2,'C,1']);
  return out;
 }
 /* ======= RENDER DA FICHA ======= */
