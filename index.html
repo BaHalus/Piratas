@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v116</title>
+<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v118</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
@@ -377,7 +377,7 @@ ul.qui li::before{content:'✦ ';color:#d9a400;font-size:10px}
 </style></head>
 <body>
 <div class="top">
- <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v116</small></div>
+ <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v118</small></div>
  <button class="btn ghost sm" id="btnSaveTop" title="Salvar ficha" style="color:#ecdcae;border-color:#6b5230">💾</button><button class="btn ghost sm" id="btnDark" style="color:#ecdcae;border-color:#6b5230">🌙</button><nav><button data-v="home" class="on">Início</button><button data-v="pre">Prontos</button><button data-v="build">Criar</button><button data-v="sheet">Ficha</button><button data-v="mine">Meus piratas</button><button data-v="mj" id="navMJ" style="display:none">MJ</button></nav>
 </div>
 <main>
@@ -1412,13 +1412,16 @@ document.addEventListener('click',e=>{
  const dup=e.target.closest('[data-mjdup]');if(dup){const i=+dup.dataset.mjdup;const c=JSON.parse(JSON.stringify(MJ[i]));c.copia=true;const n=MJ.filter(m=>m.n.startsWith(c.n.replace(/ \d+$/,''))).length;c.n=c.n.replace(/ \d+$/,'')+' '+(n+1);MJ.splice(i+1,0,c);mjState.splice(i+1,0,{hp:c.hp,fp:c.fp});renderMJ();return}
  const del=e.target.closest('[data-mjdel]');if(del){const i=+del.dataset.mjdel;MJ.splice(i,1);mjState.splice(i,1);renderMJ();return}
  const b=e.target.closest('[data-mj]');if(!b)return;const[i,k,d]=b.dataset.mj.split(':');mjState[i][k]=Math.max(k==='hp'?-10*MJ[i][k]:-MJ[i][k],Math.min(MJ[i][k],mjState[i][k]+ +d));renderMJ()});
-window._fora=new Set();
-$('#btnPick').onclick=()=>{const all=roster().map(e=>({k:'r:'+e.id,n:e.name})).concat(MJ.map((m,i)=>({k:'m:'+i+':'+m.n,n:m.n})));
+window._fora=new Set();try{window._fora=new Set(JSON.parse(localStorage.getItem('pld_fora')||'[]'))}catch(e){}
+function fightAll(){const salvos=roster();const idsPre=new Set(salvos.filter(e=>e.kind==='pre').map(e=>e.data));
+ const prontos=PRE.filter(p=>!idsPre.has(p.id)).map(p=>({k:'p:'+p.id,n:p.name,v:p.vb!=null?p.vb:(p.dx+p.ht)/4,dx:p.dx}));
+ return salvos.map(e=>{const c=charOf(e);return{k:'r:'+e.id,n:e.name,v:c.vb!=null?c.vb:(c.dx+c.ht)/4,dx:c.dx}}).concat(prontos).concat(MJ.map(m=>({k:'m:'+m.n,n:m.n,v:(m.dx+m.ht)/4,dx:m.dx})))}
+$('#btnPick').onclick=()=>{const all=fightAll();
  $('#fightPick').innerHTML='<div class="card" style="margin:8px 0"><h3>Quem está na luta</h3>'+all.map(x=>`<label style="display:block;margin:4px 0"><input type="checkbox" data-fight="${esc(x.k)}" ${window._fora.has(x.k)?'':'checked'}> ${esc(x.n)}</label>`).join('')+'</div>';
- $$('#fightPick [data-fight]').forEach(cb=>cb.onchange=()=>{cb.checked?window._fora.delete(cb.dataset.fight):window._fora.add(cb.dataset.fight)});};
+ $$('#fightPick [data-fight]').forEach(cb=>cb.onchange=()=>{cb.checked?window._fora.delete(cb.dataset.fight):window._fora.add(cb.dataset.fight);try{localStorage.setItem('pld_fora',JSON.stringify([...window._fora]))}catch(e){} if($('#orderList').innerHTML)$('#btnOrder').click()});};
 $('#btnOrder').onclick=()=>{
- const all=roster().map(e=>{const c=charOf(e);return{k:'r:'+e.id,n:e.name,v:c.vb!=null?c.vb:(c.dx+c.ht)/4,dx:c.dx}}).concat(MJ.map((m,i)=>({k:'m:'+i+':'+m.n,n:m.n,v:(m.dx+m.ht)/4,dx:m.dx}))).filter(x=>!window._fora||!window._fora.has(x.k));
- all.sort((a,b)=>b.v-a.v||b.dx-a.dx);try{localStorage.setItem('pld_order',JSON.stringify({round,names:all.map(x=>x.n),acted:[...acted]}))}catch(e){}
+ const all=fightAll().filter(x=>!window._fora||!window._fora.has(x.k));
+ all.sort((a,b)=>b.v-a.v||b.dx-a.dx||a.n.localeCompare(b.n,'pt',{numeric:true}));try{localStorage.setItem('pld_order',JSON.stringify({round,names:all.map(x=>x.n),acted:[...acted]}))}catch(e){}
  $('#orderList').innerHTML=`<div class="card" style="margin:8px 0"><h3>Rodada ${round}</h3><ol style="margin:4px 0;padding-left:22px">`+
   all.map((x,i)=>{const cur=!acted.has(x.k)&&all.slice(0,i).every(y=>acted.has(y.k));return `<li style="${acted.has(x.k)?'opacity:.45;text-decoration:line-through':''}${cur?';background:#c9a76833;border-radius:8px;padding:2px 6px;font-size:17px':''}">${cur?'▶ ':''}<label><input type="checkbox" data-acted="${esc(x.k)}" ${acted.has(x.k)?'checked':''}> <b>${esc(x.n)}</b> <small>Vel. Básica ${String(x.v).replace('.',',')}</small></label></li>`}).join('')+
   `</ol><div class="actions"><button class="btn sm" id="btnTurn">▶ Passar turno</button><button class="btn ghost sm" id="btnRound">Próxima rodada</button></div></div>`;
