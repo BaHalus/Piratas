@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v109</title>
+<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v114</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
@@ -377,7 +377,7 @@ ul.qui li::before{content:'✦ ';color:#d9a400;font-size:10px}
 </style></head>
 <body>
 <div class="top">
- <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v109</small></div>
+ <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v114</small></div>
  <button class="btn ghost sm" id="btnSaveTop" title="Salvar ficha" style="color:#ecdcae;border-color:#6b5230">💾</button><button class="btn ghost sm" id="btnDark" style="color:#ecdcae;border-color:#6b5230">🌙</button><nav><button data-v="home" class="on">Início</button><button data-v="pre">Prontos</button><button data-v="build">Criar</button><button data-v="sheet">Ficha</button><button data-v="mine">Meus piratas</button><button data-v="mj" id="navMJ" style="display:none">MJ</button></nav>
 </div>
 <main>
@@ -784,6 +784,13 @@ function showSheet(c,editable){
  view('sheet');
 }
 let CUR=null;
+try{if(location.hash.startsWith('#c=')){const d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+ const nm=(list,v)=>typeof v==='number'?list[v].n:v;
+ const c={name:d[0],nick:d[1],st:d[2],dx:d[3],iq:d[4],ht:d[5],hp:d[6],fp:d[7],per:d[8],will:d[9],dodge:d[10],parry:d[11],move:d[12],adv:d[13].map(v=>nm(ADV,v)),dis:d[14].map(v=>nm(DIS,v)),quirks:d[15],sk:d[16].map(x=>[nm(SK,x[0]),x[1]]),gear:d[17],rd:0,custom:true};
+ setTimeout(()=>showSheet(c,false),50)}}catch(e){}
+function qrPack(str){const b=new TextEncoder().encode(str),out=[];let i=0;while(i<b.length){let bl=0,bo=0;for(let j=Math.max(0,i-65535);j<i;j++){let l=0;while(i+l<b.length&&l<130&&b[j+l]===b[i+l])l++;if(l>bl){bl=l;bo=i-j;if(bl>=130)break}}if(bl>=4){out.push(128+bl-3,(bo-1)>>8,(bo-1)&255);i+=bl}else{let l=1;while(i+l<b.length&&l<128){let m=0;for(let j=Math.max(0,i+l-65535);j<i+l;j++){let k=0;while(i+l+k<b.length&&k<4&&b[j+k]===b[i+l+k])k++;if(k>m)m=k}if(m>=4)break;l++}out.push(l-1);for(let k=0;k<l;k++)out.push(b[i+k]);i+=l}}let bin='';out.forEach(x=>bin+=String.fromCharCode(x));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function qrUnpack(t){const bin=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const b=[];for(let i=0;i<bin.length;){const c=bin.charCodeAt(i++);if(c<128){for(let k=0;k<=c;k++)b.push(bin.charCodeAt(i++))}else{const l=c-128+3,o=((bin.charCodeAt(i)<<8)|bin.charCodeAt(i+1))+1;i+=2;for(let k=0;k<l;k++)b.push(b[b.length-o])}}return new TextDecoder().decode(new Uint8Array(b))}
+try{if(location.hash.startsWith('#p=')){const p=PRE.find(x=>x.id===location.hash.slice(3));if(p)setTimeout(()=>showSheet(Object.assign({},p,{custom:false,gear:null}),false),50)}else if(location.hash.startsWith('#g=')||location.hash.startsWith('#f=')){const d=JSON.parse(location.hash[1]==='g'?qrUnpack(location.hash.slice(3)):decodeURIComponent(escape(atob(location.hash.slice(3)))));const c={name:d[0],nick:d[1],st:d[2],dx:d[3],iq:d[4],ht:d[5],hp:d[6],fp:d[7],per:d[8],will:d[9],dodge:d[10],parry:d[11],parryN:d[12],move:d[13],vb:d[14]||undefined,adv:d[15],dis:d[16],quirks:d[17],sk:d[18],gear:d[19],pts:d[20]||undefined,desc:d[21],rd:0,custom:true};setTimeout(()=>showSheet(c,false),50)}}catch(e){}
 /* ======= ROLAGEM ======= */
 function roll(level,lbl){
  const d=[1,2,3].map(()=>1+Math.floor(Math.random()*6)),t=d[0]+d[1]+d[2];
@@ -1110,7 +1117,11 @@ $$('nav button').forEach(b=>b.onclick=()=>view(b.dataset.v));
 (function(){const r=roster();if(!r.length&&B.name&&B.name.trim()){r.push({id:'c'+Date.now(),kind:'custom',name:B.name,data:JSON.parse(JSON.stringify(B))});setRoster(r)}})();
 
 /* ======= FICHA DE MEIA PÁGINA (como o prop original) ======= */
-function qrSVG(c){try{const txt='https://bahalus.github.io/Piratas/\n'+c.name+' | ST'+c.st+' DX'+c.dx+' IQ'+c.iq+' HT'+c.ht+' PV'+c.hp+' PF'+c.fp+' Esq'+c.dodge+' Aparar'+c.parry+' Desl'+c.move+'\n'+c.sk.map(x=>x[0]+' '+x[1]).join(', ');
+function qrSVG(c){try{let txt;
+ if(!c.custom&&c.id&&PRE.some(x=>x.id===c.id))txt='https://bahalus.github.io/Piratas/#p='+c.id;
+ else{const code=(list,name)=>{const i=list.findIndex(x=>name.startsWith(x.n));return i>=0?i:name};
+  const d=[c.name,c.nick||'',c.st,c.dx,c.iq,c.ht,c.hp,c.fp,c.per,c.will,c.dodge,c.parry,c.move,c.adv.map(a=>code(ADV,a)),c.dis.map(a=>code(DIS,a)),c.quirks||[],c.sk.map(x=>[code(SK,x[0]),x[1]]),c.gear||[]];
+  txt='https://bahalus.github.io/Piratas/#c='+btoa(unescape(encodeURIComponent(JSON.stringify(d))));}
  const q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag({cellSize:2,margin:4,scalable:true})}catch(e){return ''}}
 function halfHTML(c,parch){
  const circ=(l,v)=>`<div class="c"><i>${v}</i><span>${l}</span></div>`;
