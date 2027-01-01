@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v118</title>
+<meta name="theme-color" content="#21170b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href='data:application/manifest+json,{"name":"Piratas, Lasers e Dinossauros","short_name":"Piratas","display":"standalone","background_color":"%2321170b","theme_color":"%2321170b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏴‍☠️%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'><title>Piratas, Lasers & Dinossauros — fichas v119</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
@@ -377,7 +377,7 @@ ul.qui li::before{content:'✦ ';color:#d9a400;font-size:10px}
 </style></head>
 <body>
 <div class="top">
- <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v118</small></div>
+ <div class="logo">Piratas, Lasers &amp; Dinossauros<small>FICHAS DE PERSONAGEM · GURPS 4ª EDIÇÃO · INICIATIVA GURPS · v119</small></div>
  <button class="btn ghost sm" id="btnSaveTop" title="Salvar ficha" style="color:#ecdcae;border-color:#6b5230">💾</button><button class="btn ghost sm" id="btnDark" style="color:#ecdcae;border-color:#6b5230">🌙</button><nav><button data-v="home" class="on">Início</button><button data-v="pre">Prontos</button><button data-v="build">Criar</button><button data-v="sheet">Ficha</button><button data-v="mine">Meus piratas</button><button data-v="mj" id="navMJ" style="display:none">MJ</button></nav>
 </div>
 <main>
@@ -1398,7 +1398,9 @@ const MJ=[
  {n:'Estiracossauro',st:34,dx:12,iq:3,ht:11,hp:34,fp:11,dodge:8,atk:'Chifre 3d+5 cont [12]',nota:'SM +3 · RD 6 cabeça/pescoço · manada pode estourar'}
 ];
 let mjState=MJ.map(m=>({hp:m.hp,fp:m.fp}));
-function renderMJ(){renderSecret();
+function saveMJ(){try{const state={};MJ.forEach((m,i)=>{if(!m.copia)state[m.n]=mjState[i]});localStorage.setItem('pld_mj',JSON.stringify({state,copias:MJ.map((m,i)=>({m,s:mjState[i],pos:i})).filter(x=>x.m.copia)}))}catch(e){}}
+try{const _mj=JSON.parse(localStorage.getItem('pld_mj')||'null');if(_mj){MJ.forEach((m,i)=>{if(_mj.state&&_mj.state[m.n])mjState[i]=_mj.state[m.n]});(_mj.copias||[]).slice().sort((a,b)=>(a.pos||0)-(b.pos||0)).forEach(x=>{if(x&&x.m&&x.m.n&&!MJ.some(m=>m.n===x.m.n)){const pos=Math.min(x.pos==null?MJ.length:x.pos,MJ.length);MJ.splice(pos,0,x.m);mjState.splice(pos,0,x.s||{hp:x.m.hp,fp:x.m.fp})}})}}catch(e){}
+function renderMJ(){saveMJ();renderSecret();
  $('#mjGrid').innerHTML=MJ.map((m,i)=>`<div class="card mjcard" style="margin:0"><h3>${m.n}</h3>
  <div class="stats">ST ${m.st} · DX ${m.dx} · IQ ${m.iq} · HT ${m.ht} · Esquiva ${m.dodge}</div>
  <div class="stats">${m.atk}</div><div class="stats">${m.nota}</div>
@@ -1409,8 +1411,8 @@ function renderMJ(){renderSecret();
 }
 document.addEventListener('click',e=>{
  const cd=e.target.closest('[data-cond]');if(cd){const[i,cn]=cd.dataset.cond.split(':');mjState[i].cond=mjState[i].cond||[];const k=mjState[i].cond.indexOf(cn);k<0?mjState[i].cond.push(cn):mjState[i].cond.splice(k,1);renderMJ();return}
- const dup=e.target.closest('[data-mjdup]');if(dup){const i=+dup.dataset.mjdup;const c=JSON.parse(JSON.stringify(MJ[i]));c.copia=true;const n=MJ.filter(m=>m.n.startsWith(c.n.replace(/ \d+$/,''))).length;c.n=c.n.replace(/ \d+$/,'')+' '+(n+1);MJ.splice(i+1,0,c);mjState.splice(i+1,0,{hp:c.hp,fp:c.fp});renderMJ();return}
- const del=e.target.closest('[data-mjdel]');if(del){const i=+del.dataset.mjdel;MJ.splice(i,1);mjState.splice(i,1);renderMJ();return}
+ const dup=e.target.closest('[data-mjdup]');if(dup){const i=+dup.dataset.mjdup;const c=JSON.parse(JSON.stringify(MJ[i]));c.copia=true;const base=c.n.replace(/ \d+$/,'');let n=2;while(MJ.some(m=>m.n===base+' '+n))n++;c.n=base+' '+n;if(window._fora){window._fora.delete('m:'+c.n);try{localStorage.setItem('pld_fora',JSON.stringify([...window._fora]))}catch(e){}}acted.delete('m:'+c.n);MJ.splice(i+1,0,c);mjState.splice(i+1,0,{hp:c.hp,fp:c.fp});renderMJ();return}
+ const del=e.target.closest('[data-mjdel]');if(del){const i=+del.dataset.mjdel;const nm=MJ[i]&&MJ[i].n;MJ.splice(i,1);mjState.splice(i,1);if(nm){acted.delete('m:'+nm);if(window._fora){window._fora.delete('m:'+nm);try{localStorage.setItem('pld_fora',JSON.stringify([...window._fora]))}catch(e){}}}renderMJ();return}
  const b=e.target.closest('[data-mj]');if(!b)return;const[i,k,d]=b.dataset.mj.split(':');mjState[i][k]=Math.max(k==='hp'?-10*MJ[i][k]:-MJ[i][k],Math.min(MJ[i][k],mjState[i][k]+ +d));renderMJ()});
 window._fora=new Set();try{window._fora=new Set(JSON.parse(localStorage.getItem('pld_fora')||'[]'))}catch(e){}
 function fightAll(){const salvos=roster();const idsPre=new Set(salvos.filter(e=>e.kind==='pre').map(e=>e.data));
@@ -1424,9 +1426,10 @@ $('#btnOrder').onclick=()=>{
  all.sort((a,b)=>b.v-a.v||b.dx-a.dx||a.n.localeCompare(b.n,'pt',{numeric:true}));try{localStorage.setItem('pld_order',JSON.stringify({round,names:all.map(x=>x.n),acted:[...acted]}))}catch(e){}
  $('#orderList').innerHTML=`<div class="card" style="margin:8px 0"><h3>Rodada ${round}</h3><ol style="margin:4px 0;padding-left:22px">`+
   all.map((x,i)=>{const cur=!acted.has(x.k)&&all.slice(0,i).every(y=>acted.has(y.k));return `<li style="${acted.has(x.k)?'opacity:.45;text-decoration:line-through':''}${cur?';background:#c9a76833;border-radius:8px;padding:2px 6px;font-size:17px':''}">${cur?'▶ ':''}<label><input type="checkbox" data-acted="${esc(x.k)}" ${acted.has(x.k)?'checked':''}> <b>${esc(x.n)}</b> <small>Vel. Básica ${String(x.v).replace('.',',')}</small></label></li>`}).join('')+
-  `</ol><div class="actions"><button class="btn sm" id="btnTurn">▶ Passar turno</button><button class="btn ghost sm" id="btnRound">Próxima rodada</button></div></div>`;
+  `</ol><div class="actions"><button class="btn sm" id="btnTurn">▶ Passar turno</button><button class="btn ghost sm" id="btnRound">Próxima rodada</button><button class="btn ghost sm" id="btnResetFight">↺ Reiniciar luta</button></div></div>`;
  $$('#orderList [data-acted]').forEach(cb=>cb.onchange=()=>{cb.checked?acted.add(cb.dataset.acted):acted.delete(cb.dataset.acted);$('#btnOrder').click()});
  $('#btnRound').onclick=()=>{round++;acted.clear();$('#btnOrder').click()};
+ $('#btnResetFight').onclick=()=>{round=1;acted.clear();mjState=MJ.map(m=>({hp:m.hp,fp:m.fp}));renderMJ();$('#btnOrder').click()};
  $('#btnTurn').onclick=()=>{const nxt=all.find(x=>!acted.has(x.k));
   if(nxt)acted.add(nxt.k);
   if(all.every(x=>acted.has(x.k))){round++;acted.clear()}
@@ -1513,7 +1516,7 @@ const SCENES=[
  ['8 · O Fim','Amarras cortadas, o Zeppelin sobe e a ilha some na névoa, com os dragões tomando o acampamento. Sobreviveram: a próxima aventura é do grupo.']
 ];
 const CONDS=['atordoado','caído','agarrado','ferido grave','inconsciente'];
-let round=1,acted=new Set();
+let round=1,acted=new Set();try{const _o=JSON.parse(localStorage.getItem('pld_order')||'null');if(_o){if(_o.round>0)round=_o.round;if(Array.isArray(_o.acted))acted=new Set(_o.acted)}}catch(e){}
 function renderScenes(){
  $('#sceneList').innerHTML=SCENES.map(s=>`<details class="scene"><summary>${s[0]}</summary><p class="hint">${s[1]}</p></details>`).join('');
 }
